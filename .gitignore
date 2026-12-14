@@ -1,0 +1,15 @@
+cache/
+*.UPD
+*.upd
+*.zip
+*.bin
+*.raw
+*.elf
+*.exe
+*.o
+*.pyc
+*.lzss
+__pycache__/
+.DS_Store
+Thumbs.db
+.env*
