@@ -7,3 +7,11 @@ ARM XDJ-700 Firmware Mod è un progetto indipendente. Marchi e firmware original
 - Per la parte derivata da EVO consultare il testo [GPL](LICENSE) e le [note originali sui componenti di terzi](THIRD_PARTY/README.md). Queste note descrivono l'intero progetto a monte. Non tutte le opzioni EVO fanno parte del firmware ARM.
 - Le indicazioni di licenza del progetto a monte non estendono automaticamente le autorizzazioni per risorse di terzi o del produttore. Controllare i diritti sulle modifiche, sulle risorse e sulla ricetta prima della distribuzione pubblica.
 - I brani e le copertine nella demo sono esempi grafici sintetici. Il disegno nel browser web non rappresenta una fotografia del display.
+
+## Novità della 3.09
+
+ARM XDJ-700 è un progetto indipendente. Nessuna affiliazione con Pioneer DJ o AlphaTheta.
+
+- [700EVO 1.0.1](https://github.com/700EVO/XDJ-700-EVO/tree/6d5d17e214609884ed1092d2e0de2e62e21cb2ee) per la base integrata nella 3.08, le note sul ritmo grafico e l’interprete SH4. ARM usa un proprio gestore con una parola di stato e il periodo iniziale della GUI a 33 ms.
+- [700EVO 1.0.2](https://github.com/700EVO/XDJ-700-EVO/tree/27ec8b696c02b479e4b9c54219cf6f7e0ada25eb) per il recupero del valore GRID e la mappa dei campi nell’XDJ-700. Adattamento di gc_off, GRID_SIGN e dei tre siti relativi alla griglia di DECK_FIX, con il codice e le prove negli indirizzi ARM. Nessuna importazione completa del firmware EVO.
+- Licenza GPL-3.0 per il codice derivato, come indicato in LICENSE. I diritti sui materiali dei rispettivi titolari restano separati.

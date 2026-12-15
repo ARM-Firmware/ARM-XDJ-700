@@ -2,7 +2,7 @@
 const fs=require('node:fs'),cryptoNode=require('node:crypto'),assert=require('node:assert/strict')
 const html=fs.readFileSync('index.html','utf8')
 const script=html.match(/<script id="worker" type="text\/plain">([\s\S]+?)<\/script>/)[1]
-const digest='5f97ea6e12dcbfe851f36786847bdb2f313f72e5be4aa6117ab7b5466881c759'
+const digest='41def26d45840db3d3c9eead90e26a9736b55d127cbd91db3ccb752d3bc206d0'
 let event
 global.self=global
 global.postMessage=d=>{event=d}
@@ -28,9 +28,9 @@ async function run(){
  const output=await send({op:'build'})
  assert(output.ready,output.err)
  const data=Buffer.from(output.ready)
- assert.equal(data.length,18604956)
+ assert.equal(data.length,18605112)
  assert.equal(cryptoNode.createHash('sha256').update(data).digest('hex'),digest)
  if(reference)assert(data.equals(fs.readFileSync(reference)))
- console.log('ARM MAIN 3.08 TEST verified',data.length,digest)
+ console.log('ARM MAIN 3.09 TEST verified',data.length,digest)
 }
 run().catch(e=>{console.error(e);process.exitCode=1})

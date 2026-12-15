@@ -43,9 +43,9 @@ def recipe(a,m,b):
  return gzip.compress(raw,compresslevel=9,mtime=0)
 if __name__=='__main__':
  import sys
- if not __debug__ or len(sys.argv)!=4:raise SystemExit('recipe.py RAW_700 RAW_MK2 RAW_ARM308')
+ if not __debug__ or len(sys.argv)!=4:raise SystemExit('recipe.py RAW_700 RAW_MK2 RAW_ARM309')
  a,m,b=[Path(s).read_bytes() for s in sys.argv[1:]]
- assert [hashlib.sha256(v).hexdigest() for v in (a,m,b)]==['1875381b56d065a2b0a97a63b64ead5ce71397c521b7a62713c5bb4a0e055939','46aaaed98179157c523cd2797ecd3223862387a8baec21c9d4dffba87a1237df','136f8a10d9e83295a6f013a840718abfd145b4a3bb8e57566daeabfb7c9c5f9a']
+ assert [hashlib.sha256(v).hexdigest() for v in (a,m,b)]==['1875381b56d065a2b0a97a63b64ead5ce71397c521b7a62713c5bb4a0e055939','46aaaed98179157c523cd2797ecd3223862387a8baec21c9d4dffba87a1237df','8435757536110bf90f16e0d4ce1643e45adfb21f0e90d4ecd86cffde7cd5cdb9']
  result=recipe(a,m,b)
  print(len(result),hashlib.sha256(result).hexdigest())
  Path('src/recipe.js').write_text('const delta="'+base64.b64encode(result).decode()+'";\n')

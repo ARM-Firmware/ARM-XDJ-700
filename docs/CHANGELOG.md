@@ -1,16 +1,11 @@
-# MAIN 3.08 TEST · Differenze dalla 3.07 TEST
+# ARM XDJ-700 · MAIN 3.09 TEST
 
-- La colonna estesa accetta anche le varianti di traccia 91 e 96 prodotte dal classificatore nativo. Il firmware conserva i flag di visualizzazione e i dati originali.
-- I controlli su sorgente, indice, ID, copertina, titolo e validità della lista rimangono attivi. Se mancano dati affidabili la riga conserva il formato nativo.
-- La modifica resta nella routine di composizione della playlist. Nessun nuovo timer, buffer o accesso ai file. Nessuna modifica a scorrimento, grafica, pacchetti LINK, audio o comandi.
-- Nuova identificazione MAIN 3.08 TEST. La versione 3.07 rimane conservata separatamente.
+## Differenze dalla 3.08
 
-> 14 dicembre 2026 · Il cambio di riga è stato provato con esito positivo sul lettore con MAIN 3.07 TEST.
+- Il ciclo grafico normale passa da 50 a 33 ms. Il programma avanza i timer grafici di 33 ms per ciclo e lascia almeno due aggiornamenti del pannello tra immagini nuove. Se un fotogramma è in ritardo, il display attende quello pronto. Il limite obiettivo è 30 FPS a 60 Hz.
+- Il lettore conserva lo spostamento positivo o negativo della beatgrid anche quando riutilizza una griglia già convertita. Dopo una modifica, il programma legge il valore confermato nel campo dell’XDJ-700.
+- Entrambe le procedure di carico azzerano il puntatore corretto alla griglia ed evitano di scrivere nella struttura adiacente.
+- Phase Meter Type 2 conserva il tempo trascorso oltre il confine della battuta quando manca un aggiornamento LINK preciso e non è arrivato un nuovo beat utilizzabile.
+- Restano invariati grafica e colori di Blue, RGB e 3-Band. Rimangono gli otto Hot Cue, Gate Cue, Beat Jump, Precision Pitch, BPM a due decimali, Shortcut, filtri, Phase Meter Type 1 e vista estesa USB e LINK, inclusa la correzione della 3.08 sui brani già suonati.
 
-# ARM XDJ-700 · 3.07 TEST rispetto a 3.06 TEST
-
-- Quando la selezione cambia o la riga dell’artista viene sostituita, il browser richiama la routine originale di arresto per la colonna dell’artista. Chiude l’animazione precedente, libera la superficie temporanea e ripristina il testo fermo.
-- Un aggiornamento che lascia intatti nome e selezione mantiene la posizione di scorrimento. Il firmware conserva i tempi di attesa e la velocità della 3.06.
-- Gli eventi di avvio e avanzamento della colonna artista vengono confrontati con lo stato del timer attivo. Un evento incompatibile viene ignorato.
-- Nessuna modifica alle palette, alle dimensioni delle colonne, ai metadati USB o LINK e ai comandi di Performance. Restano le impostazioni e le funzioni della 3.06. Nessun nuovo timer o buffer permanente.
-
+Non ci sono modifiche al codice DSP, ai comandi di raddoppio o uscita dal loop, ai pacchetti LINK o ai parametri elettrici del display. Le correzioni di griglia recuperate possono incidere sul punto usato dalla quantizzazione. Verificare sempre sul lettore sia il suono sia le linee.
