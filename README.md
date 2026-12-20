@@ -45,3 +45,9 @@ node test/verify.cjs percorso/XDJ700.UPD percorso/MK2.zip percorso/XDJ700M.UPD
 La prima riga rigenera index.html con Python 3 e la libreria standard. Con Node 22 o successivo, la seconda verifica i rifiuti. La terza verifica anche la generazione e confronta ogni byte con la build di riferimento locale. La pagina distribuita non richiede Node o Python.
 
 Il codice della pagina e del generatore è in src. Il web worker applica la ricetta locale, comprime MAIN, crea i record e verifica l’output. recipe.py rigenera la ricetta dagli input RAW autorizzati del laboratorio. I moduli ARM sono in project. Per i prerequisiti e i limiti vedere [sorgenti](project/README.md), [crediti](CREDITI.md) e [preparazione di GitHub Pages](docs/PAGES.md).
+
+## Statistiche facoltative
+
+Solo sulla pagina online ufficiale, con consenso, il sito conta le visite, gli UPD generati con verifica completata e i clic sul download. Un clic non prova il salvataggio né l’installazione. La scelta non condiziona il funzionamento del generatore. La voce Statistiche nel piè di pagina consente di cambiare scelta. Le copie offline e gli altri domini non raccolgono eventi.
+
+Il browser conserva per 30 giorni la scelta e, in caso di consenso, un identificatore casuale. Il servizio riceve il tipo di evento, la versione, la categoria di provenienza, l’identificatore e un codice casuale per scartare gli invii duplicati. Il database usa il giorno italiano, un identificatore trasformato e il Paese stimato se disponibile. Le richieste di rete comportano il trattamento dell’IP da parte dell’hosting. La finestra dei conteggi è di 90 giorni, con pulizia agli invii successivi. Non vengono inviati file, nomi, hash degli UPD o indirizzi di provenienza completi. Le statistiche sono riservate al titolare.

@@ -69,6 +69,54 @@ usbFile.onchange=async()=>{
  finally{$('#usbcheck').disabled=false;showUSB()}
 }
 $('#en').onclick=()=>{translate(true);showUSB()};$('#it').onclick=()=>{translate(false);showUSB()}
+// The offline copy and mirrors never opt into online metrics.
+const armCount=(()=>{
+ const off=()=>{}
+ if(location.origin!=='https://arm-firmware.github.io'||!location.pathname.startsWith('/ARM-XDJ-700/')||self!==top||navigator.webdriver)return off
+ const panel=$('#audience'),manage=$('#stats-change'),key='arm:xdj700:metrics:1'
+ if(navigator.globalPrivacyControl===true||navigator.doNotTrack==='1'||!crypto?.getRandomValues)return off
+ const newId=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('')
+ const host=(()=>{try{return new URL(document.referrer).hostname}catch{return ''}})()
+ const from=!host?'Direct':/(^|\.)(reddit\.com|redd\.it)$/.test(host)?'Reddit':/(^|\.)google\.[a-z.]+$/.test(host)?'Google':/(^|\.)github\.com$/.test(host)?'GitHub':/(^|\.)(instagram\.com|facebook\.com|t\.co|x\.com|youtube\.com)$/.test(host)?'Social':'Other'
+ function choice(){
+  try{
+   const o=JSON.parse(localStorage.getItem(key))
+   if(o&&Date.now()<o.expires&&(o.id===false||/^[a-f0-9]{32}$/.test(o.id)))return o.id
+   if(o)localStorage.removeItem(key)
+  }catch{}
+ }
+ let viewId=''
+ function send(kind){
+  try{
+   const id=choice()
+   if(!id)return
+   if(kind==='view'){
+    if(viewId===id||document.visibilityState!=='visible')return
+    viewId=id
+   }
+   const body=['309',kind,id,newId(),from].join('|')
+   const deliver=retry=>fetch('https://arm-xdj700-eventi.area-di-lavo-5326.chatgpt.site/v1/hit',{method:'POST',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',redirect:'error',keepalive:true,body}).then(r=>{if(r.status>=500)throw Error()}).catch(()=>{if(retry)setTimeout(()=>{if(choice()===id)deliver(false)},1600)})
+   deliver(true)
+  }catch{}
+ }
+ function update(){
+  panel.hidden=choice()!==undefined
+  manage.hidden=!panel.hidden
+  send('view')
+ }
+ function set(ok){
+  try{localStorage.setItem(key,JSON.stringify({id:ok?(choice()||newId()):false,expires:Date.now()+2592000000}))}catch{panel.hidden=true;return}
+  update()
+ }
+ manage.onclick=()=>{panel.hidden=false;panel.scrollIntoView({block:'center'});$('#stats-no').focus({preventScroll:true})}
+ $('#stats-yes').onclick=()=>set(true)
+ $('#stats-no').onclick=()=>set(false)
+ addEventListener('storage',e=>{if(e.key===key||!e.key)update()})
+ document.addEventListener('visibilitychange',()=>send('view'))
+ dl.addEventListener('click',e=>{if(e.isTrusted&&!e.defaultPrevented&&url&&dl.href===url&&!dl.closest('[hidden]'))send('download')})
+ update()
+ return send
+})()
 function clearOutput(){
  if(url)URL.revokeObjectURL(url)
  url=null;dl.removeAttribute('href');phase='';pct=0
@@ -89,6 +137,7 @@ function init(){
     busy=false;phase='done'
     url=URL.createObjectURL(new Blob([d.ready],{type:'application/octet-stream'}))
     dl.href=url
+    armCount("build")
    }else{pct=d.value;phase=d.phase}
    render()
   }

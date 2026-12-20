@@ -4,6 +4,11 @@
 <div class="langs"><button id="it" lang="it">IT</button><button id="en" lang="en">EN</button></div>
 </div></header>
 <main>
+<aside class="wrap arm-choice" id="audience" hidden>
+<div><strong data-en="Optional usage statistics">Statistiche facoltative</strong><p data-en="Help us count visits, successful builds and download clicks. Your files stay on your device. You can use every feature either way.">Ci aiuti a contare visite, generazioni riuscite e clic sul download? I file restano sul tuo dispositivo. Tutte le funzioni sono disponibili anche se rifiuti.</p>
+<details><summary data-en="Data and preferences">Dati e preferenze</summary><p data-en="With your consent, ARM stores a random browser ID for 30 days. Our service receives the event, ID, referral category and a random code to avoid duplicates. It estimates the country if available. The service processes the IP to receive requests. The statistics database stores a protected ID, day, country, source category and events for up to 90 days of activity. No filenames or firmware are sent. Withdraw consent in Statistics at the bottom of this page. Offline copies send nothing.">Se accetti, ARM salva nel browser un codice casuale per 30 giorni. Il servizio riceve evento, codice, categoria di provenienza e un numero casuale per evitare duplicati. Stima il Paese se disponibile. Per la connessione il servizio tratta l’indirizzo IP. Nel database delle statistiche conserviamo il codice trasformato, giorno, Paese, categoria ed eventi per gli ultimi 90 giorni di attività. Non inviamo nomi o contenuti dei file. Puoi revocare il consenso da Statistiche in fondo alla pagina. La copia offline non invia nulla.</p></details></div>
+<div class="arm-actions"><button id="stats-no" data-en="Decline">Rifiuta</button><button id="stats-yes" data-en="Allow">Consenti</button></div>
+</aside>
 <section class="hero wrap">
 <div class="copy">
 <div class="over"><i></i> ARM &nbsp; / &nbsp; MAIN 3.09 TEST</div>
@@ -62,6 +67,6 @@
 @@faq@@
 </section>
 </main>
-<footer><div class="wrap bar"><a class="brand" href="#home" aria-label="ARM"><svg><use href="#arm"/></svg></a><small data-en="Independent project. No affiliation with Pioneer DJ or AlphaTheta.">Progetto indipendente. Nessuna affiliazione con Pioneer DJ o AlphaTheta.</small><a class="line" href="https://github.com/700EVO/XDJ-700-EVO" target="_blank" rel="noopener">EVO ↗</a><a id="repo" class="line" hidden>GitHub ↗</a></div></footer>
+<footer><div class="wrap bar"><button id="stats-change" hidden data-en="Statistics">Statistiche</button><a class="brand" href="#home" aria-label="ARM"><svg><use href="#arm"/></svg></a><small data-en="Independent project. No affiliation with Pioneer DJ or AlphaTheta.">Progetto indipendente. Nessuna affiliazione con Pioneer DJ o AlphaTheta.</small><a class="line" href="https://github.com/700EVO/XDJ-700-EVO" target="_blank" rel="noopener">EVO ↗</a><a id="repo" class="line" hidden>GitHub ↗</a></div></footer>
 <script id="worker" type="text/plain">@@worker@@</script>
 <script>@@app@@</script></body></html>
