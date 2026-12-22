@@ -1,12 +1,15 @@
-# Collaudo sui lettori · MAIN 3.09 TEST
+# Collaudo fisico da eseguire · MAIN 3.10 TEST
 
-**Stato da verificare.** Il caso segnalato è un loop da 16 beat portato a 32 o 64 con LOOP 2X e chiuso con RELOOP/EXIT. L’audio resta a tempo ma si spostano sia il Phase Meter sia le tacche della waveform.
+## Preparazione
 
-1. Prima di cambiare versione, se possibile registra la 3.08. Carica lo stesso brano a BPM costante su entrambi i lettori. Controlla in rekordbox che la griglia coincida con gli attacchi. Usa lo stesso zoom e annota MASTER, stato di SYNC, QUANTIZE e SLIP. Inizia con SLIP disattivato.
-2. Verifica prima su un solo lettore la 3.09, audio, jog, ricerca, carico, cambio traccia, CUE e riproduzione. Solo se regolare, confronta i due lettori con MAIN 3.09 TEST visibile in entrambe le Utility.
-3. Allinea i brani in cuffia. Usa 16 beat come controllo, poi 16 → 32 e infine 16 → 32 → 64. Lascia passare almeno due giri e premi RELOOP/EXIT prima a metà e poi vicino a fine loop in prove separate. Lascia la jog ferma per otto battute. Filma insieme i due schermi e registra il master audio. Segna il primo istante in cui cambia la posizione delle linee.
-4. Scambia MASTER e ripeti via USB e LINK. Prova Type 1 e Type 2, poi ripeti con e senza QUANTIZE. Prova anche un brano a griglia spostata già salvata e uno con correzione zero. Confronta la griglia dopo il caricamento successivo. Non risalvare sulla libreria originale durante il confronto.
-5. Con brano in riproduzione continua, fotografa il movimento con una ripresa a 120 o 240 fps per almeno 10 secondi. Conta i cambi distinti della waveform escludendo indicatori lampeggianti e bande della videocamera. Dividi per la durata effettiva. Ripeti in Performance e durante la lettura delle copertine. Annota anche la pausa più lunga fra due immagini e ripeti a parità di condizioni sulla 3.08.
-6. Verifica i banchi Hot Cue A–H, Gate da pausa, Beat Jump, pitch ±6%, centro, due decimali, Vinyl Brake e salvataggio, artista e chiave nelle righe già suonate. Interrompi la prova in caso di blocco, audio anomalo, perdita LINK o risposta irregolare ai comandi.
+Usare due supporti con copie di librerie di prova, chiamati A e B. Conservare gli originali e il recovery separati. Annotare quale chiavetta è inserita in quale unità, formato, capienza, tipo di collegamento LINK e ordine d’inserimento. Verificare che gli identificativi PLAYER siano diversi. Tenere traccia dell’eventuale blocco con un video dei due schermi e dell’audio.
 
-Per considerare superato il difetto, le tacche devono mantenere la relazione con l’audio anche dopo l’uscita, sui due ruoli, senza modifiche manuali alla jog. Una misura a 30 FPS da sola non dimostra l’allineamento.
+1. Verificare il primo lettore da solo, fuori da un set. Controllare la versione in Utility, caricare un brano da A e controllare play, cue, jog, rotella, touch, audio e waveform. Ripetere con B. Interrompere se si presenta un’anomalia.
+2. Per il confronto finale controllare MAIN 3.10 TEST su entrambe le unità. Collegarle con PRO DJ LINK. Inserire A nella prima unità. Verificare che sia visibile dalla seconda. Inserire B nella seconda senza caricare tracce e osservare per due minuti. Controllare la risposta su entrambe. In una nuova sessione ripetere l’ordine inverso e poi con entrambe presenti all’avvio.
+3. Controllare la riproduzione locale sui due lettori, poi caricare A sul secondo via LINK e B sul primo via LINK. Ripetere con entrambi i lettori sulla stessa sorgente. Alternare le playlist, comprese due librerie con numeri di traccia coincidenti e brani diversi. Controllare titolo, artista, tonalità, BPM, copertina e waveform della traccia corretta.
+4. Per almeno 30 minuti alternare le sorgenti, caricare più di quattro tracce per sorgente, variare zoom e colori e scorrere su entrambi mentre l’altro riproduce. Verificare risposta della jog, audio continuo, Hot Cue A–H, Gate, Beat Jump, pitch e Utility. Ripetere il loop 16 → 32 → 64 con RELOOP/EXIT e controllare i due Phase Meter.
+5. Fermare la riproduzione e terminare l’uso della sorgente su entrambe le unità prima dell’espulsione regolare. Reinserire a turno A e B. Ripetere con le chiavette scambiate. Non estrarre mai durante lettura, scrittura o aggiornamento.
+
+## Criterio di esito
+
+Un solo blocco, un’interruzione audio, un caricamento errato o la perdita persistente della sorgente impediscono di considerare risolto il problema. Annotare il primo evento, se le tracce continuano a suonare e quali comandi o contatori rispondono ancora. Un blocco al solo inserimento, prima di ogni consultazione, richiede di distinguere montaggio del supporto, registrazione sul LINK e accesso ai metadati.

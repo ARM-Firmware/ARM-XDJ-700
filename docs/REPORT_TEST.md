@@ -1,28 +1,36 @@
-# MAIN 3.09 TEST · Verifica software
+# Rapporto software · ARM XDJ-700 MAIN 3.10 TEST
 
-L’immagine SH4 deriva dalla 3.08 conservata e differisce per 103 byte. Le due compilazioni e le due compressioni coincidono. La compressione occupa 7 502 186 byte, 62 in più della 3.08. Il DSP caricato e le routine di disegno di waveform, pad e browser conservano i byte della 3.08.
+**Esito limitato al laboratorio.** È stato riprodotto e corretto un difetto nella gestione dei dati di analisi. Il blocco fisico dei due XDJ-700 resta da verificare. Nessun lettore è stato aggiornato durante i controlli.
 
-## Griglia e Phase Meter
+## Confronto delle due versioni
 
-| Prova controllata | Casi | Scarti 3.08 | Scarti 3.09 |
-|---|---:|---:|---:|
-| Conversione griglia con e senza memoria disponibile | 72 | 54 | 0 |
-| Lettura del valore confermato | 6 | 6 | 0 |
-| Destinazione della pulizia al caricamento | 2 | 2 | 0 |
-| Posizioni simulate su loop da 16, 32 e 64 beat | 1 800 | 1 440 | 0 |
-| Type 2 in assenza di un campione LINK preciso al confine di battuta | 1 680 | 1 200 | 0 |
-| Continuità del Type 2 con e senza una breve interruzione | 224 | 40 | 0 |
+Il simulatore esegue il codice SH4 della cache. Dati dei file, allocazioni e parte dei servizi di sistema sono simulati. I due lettori sono rappresentati da istanze indipendenti. Per ciascuna istanza sono state alternate 144 richieste locali e 144 remote con la stessa sequenza nelle due versioni. Le chiamate sono serializzate.
 
-Il test da 1 800 posizioni usa 120, 137,43, 143 e 149,99 BPM, con spostamenti di −85, −17, 0, +12 e +100 ms. Usa la conversione del record e la pubblicazione nativa dell’offset per la waveform e il calcolo di fase SH4. I dati di ingresso, il passaggio al motore, i cursori e le uscite sono simulati. Lo scarto è una differenza dal valore previsto sulla griglia, non una misura dei pixel del display o del segnale audio. Con offset zero le due versioni passano questa prova. Nei 224 fotogrammi, la 3.08 mostra 24 dei 40 scarti dopo il ritorno del dato preciso. Entrambe le versioni passano con dati continui. I casi sono costruiti per esercitare i difetti e non stimano quanto siano frequenti in uso reale.
+| Misura | 3.09 | 3.10 |
+|---|---:|---:|
+| Letture senza dati su 576 | 90 | 0 |
+| Buffer rimasti senza proprietario nel modello su 576 letture | 200 | 0 |
+| Risposte riferite al brano errato su 576 | 0 | 0 |
+| Letture senza dati nella sequenza separata di 54 | 20 | 0 |
+| Buffer persi nella sequenza di 54 | 12 | 0 |
 
-## Ritmo grafico
+La suite cache ha superato 142 controlli e rilevato tutte le 20 alterazioni deliberate. Nei 15 casi di esaurimento memoria sono stati simulati tre fallimenti consecutivi per ognuna delle cinque occupazioni iniziali della cache e per ciascuna delle tre estensioni. Tutti i 15 tentativi successivi hanno recuperato i dati. Altri quattro casi coprono successo e fallimento delle richieste di pagina e di tag. Nella consegna locale le prove sono in Prove/cache.
 
-L’interprete ha eseguito 798 controlli dell’attesa, altri 40 di configurazione di fabbrica e 768 combinazioni di stato del pannello. Su 600 aggiornamenti simulati a 60 Hz, con immagini disponibili in tempo, si contano 300 visualizzazioni contro le 200 modellate a 50 ms della 3.08. Nella sequenza con ritardi artificiali la 3.09 ne presenta 210. Questa prova esegue il codice della richiesta e del cambio di buffer. La durata del disegno è imposta e non misura il carico della CPU reale. Il ciclo grafico più frequente può lasciare meno tempo alla ricerca e alle copertine.
+## Controlli di regressione
 
-## Regressioni e integrità
+- 185 richieste LINK, 1 173 risposte e 803 righe simulate. 6 417 allocazioni e altrettanti rilasci nel test delle pagine. Nessun errore nelle 365 018 verifiche del test.
+- 10 752 righe fra brani già suonati e normali, 189 transizioni della selezione, 30 riproduzioni della sequenza di scorrimento e 420 eventi del browser.
+- 15 gruppi di regressione SH4 e cinque integrazioni. Hot Cue 260/260, Gate 18/18 e 2 048 casi di salvataggio delle impostazioni.
+- Nelle prove della fase, zero errori su 1 680 campioni remoti, 1 800 posizioni all’uscita dal loop e 224 fotogrammi di continuità. La frequenza reale del display e la latenza audio non sono misurate.
 
-Superati i 15 gruppi della suite SH4, Hot Cue 260/260, Gate 18/18 e 2 048 casi sul salvataggio simulato. Il browser conserva i metadati in tutte le 5 373 righe già suonate su 10 752 righe provate. Su LINK, 185 pagine e 365 018 controlli con 6 417 allocazioni liberate su 6 417. Provati scorrimento, rotella, touch, precisione, passaggio al DSP, Type 1 e 2, Utility, pad e consegna della waveform.
+## Integrità
 
-Lettura del caricatore simulata con 18 verifiche sul contenitore di laboratorio e 20 sul singolo MAIN. Confrontati 8 257 536 byte preparati dal caricatore. Respinti 9 campioni di laboratorio e 7 varianti difettose di MAIN. Il solo file di aggiornamento distribuito è XDJ700M.UPD, 18 605 112 byte, 238 528 record, CRC16 0x08F3. Il generatore web e la compilazione indipendente producono lo stesso file. Verificatore USB offline provato in sette casi.
+Le due compilazioni e la ricompilazione dai sorgenti estratti hanno fornito gli stessi byte di applicazione e del flusso compresso. La differenza nell’applicazione decompressa è di 620 byte, limitata ai moduli della cache, ai riferimenti alle funzioni e alla versione. Il controllo dei limiti e dei byte estranei alle aree autorizzate non ha rilevato differenze inattese.
 
-**Limite del risultato.** Nessuna scrittura in memoria flash, prova su due XDJ-700, misura fisica degli FPS o verifica del tasto RELOOP/EXIT sul segnale audio. Il difetto segnalato non si può dichiarare risolto sull’hardware. Vedere COLLAUDO.md.
+Il componente MAIN misura 18 606 282 byte. La lettura indipendente controlla 238 543 record, CRC16, decompressione e impronta. Il parser nativo in simulazione confronta 8 257 536 byte di staging. Il banco include nove prove negative del contenitore e sette del solo MAIN. Il verificatore USB è provato con otto casi in Chrome offline.
+
+SHA-256 del solo XDJ700M.UPD
+
+`34bde5aab82b36a1d3546d08cbf994558d8acedda92db195c33cd5fe3acfefb0`
+
+Il modello non riproduce il montaggio simultaneo di due dispositivi, la contesa fra task, i tempi di rete, le condizioni elettriche, l’audio o la memoria effettiva dei lettori. Per la verifica sul campo seguire il [collaudo](COLLAUDO.md).

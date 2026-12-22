@@ -1,13 +1,11 @@
-# ARM XDJ-700 · MAIN 3.09 TEST
+# ARM XDJ-700 · MAIN 3.10 TEST
 
-The display targets 30 FPS. The normal GUI cycle now waits for 33 ms and updates its timers accordingly. New frames are presented at least two panel refreshes apart. Late frames wait for the next available refresh. No new FPS setting or display overclock.
+3.10 retains DAT, EXT and 2EX analysis data for the same track when refreshing the cache. If memory is unavailable, the affected request stops and incomplete entries are rolled back. These checks also cover the USB and LINK menus. Graphics, audio and drivers remain unchanged.
 
-The player now carries signed beatgrid adjustments through loading, cache reuse and confirmation of an edit. Both loading paths clear the correct grid field. The Type 2 Phase Meter carries time across the bar boundary when a precise LINK sample and a fresh beat are unavailable.
+A physical check on two linked XDJ-700 players with one USB drive in each is still pending. Test one player first. Third-party firmware may render the device unusable. The builder runs locally and checks both original inputs and the resulting XDJ700M.UPD file. Optional statistics never include the firmware.
 
-Software checks covered simulated loop exits at 16, 32 and 64 beats. These checks use synthetic positions. They cannot establish real audio alignment, CPU headroom or physical frame rate. With an unadjusted grid and uninterrupted LINK timing, the original misalignment may have a different cause.
-
-The builder produces one XDJ700M.UPD for the XDJ-700. Inputs stay on your computer. Use the USB check before installation. This independent experimental build has not yet been validated on hardware. An unofficial update can render the player unusable.
+[Software report](REPORT_TEST.md) · [Hardware checklist](COLLAUDO.md)
 
 SHA-256
 
-`41def26d45840db3d3c9eead90e26a9736b55d127cbd91db3ccb752d3bc206d0`
+34bde5aab82b36a1d3546d08cbf994558d8acedda92db195c33cd5fe3acfefb0

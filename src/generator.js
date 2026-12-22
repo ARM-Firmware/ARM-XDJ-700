@@ -8,7 +8,7 @@ if(owner&&/^[\w.-]+$/.test(project)&&!project.endsWith('.html')){
  $('#repo').href='https://github.com/'+owner[1]+'/'+project;$('#repo').hidden=false
 }
 const dict={
- empty:['Seleziona o trascina qui il file','Choose or drop your file here'],checking:['Verifica in corso…','Checking file…'],valid:['File verificato','Verified file'],multiple:['Seleziona un solo UPD','Select just one UPD'],wrong:['Modello o versione errati','Wrong model or version'],hash:['SHA-256 diverso dall’originale','SHA-256 differs from original'],zip:['ZIP non valido. Prova con l’UPD estratto.','Invalid ZIP. Try the extracted UPD.'],size:['Dimensione del file non valida','Invalid file size'],support:['Apri il generatore in un browser desktop aggiornato, via HTTPS o da file locale.','Open in a current desktop browser via HTTPS or as a local file.'],internal:['Verifica fallita. Nessun UPD disponibile. Azzera i file e riprova.','Check failed. No UPD available. Reset the files and retry.'],read:['Lettura degli originali','Reading original files'],patch:['Applicazione delle modifiche','Applying changes'],compress:['Compressione del firmware','Compressing firmware'],package:['Creazione UPD','Packaging UPD'],verify:['Verifica SHA-256','Verifying SHA-256'],reset:['Annulla','Cancel'],resetFiles:['Azzera file','Reset files'],done:['MAIN 3.09 TEST pronta. Verifica la copia USB.','MAIN 3.09 TEST is ready. Check the USB copy.'],retry:['Seleziona di nuovo','Select again'],change:['Clicca per sostituire','Click to replace']
+ empty:['Seleziona o trascina qui il file','Choose or drop your file here'],checking:['Verifica in corso…','Checking file…'],valid:['File verificato','Verified file'],multiple:['Seleziona un solo UPD','Select just one UPD'],wrong:['Modello o versione errati','Wrong model or version'],hash:['SHA-256 diverso dall’originale','SHA-256 differs from original'],zip:['ZIP non valido. Prova con l’UPD estratto.','Invalid ZIP. Try the extracted UPD.'],size:['Dimensione del file non valida','Invalid file size'],support:['Apri il generatore in un browser desktop aggiornato, via HTTPS o da file locale.','Open in a current desktop browser via HTTPS or as a local file.'],internal:['Verifica fallita. Nessun UPD disponibile. Azzera i file e riprova.','Check failed. No UPD available. Reset the files and retry.'],read:['Lettura degli originali','Reading original files'],patch:['Applicazione delle modifiche','Applying changes'],compress:['Compressione del firmware','Compressing firmware'],package:['Creazione UPD','Packaging UPD'],verify:['Verifica SHA-256','Verifying SHA-256'],reset:['Annulla','Cancel'],resetFiles:['Azzera file','Reset files'],done:['MAIN 3.10 TEST pronta. Verifica la copia USB.','MAIN 3.10 TEST is ready. Check the USB copy.'],retry:['Seleziona di nuovo','Select again'],change:['Clicca per sostituire','Click to replace']
 }
 const picks=all('.pick'),inputs=all('.file input'),build=$('#build'),accept=$('#accept'),statusBox=$('#status'),progress=$('progress'),dl=$('#download')
 let lang=0,worker,url,busy=false,phase='',states=['empty','empty'],pct=0
@@ -40,12 +40,13 @@ function translate(en){
 let usbKey=''
 const usbStatus=$('#usbstatus'),usbFile=$('#usbfile')
 Object.assign(dict,{
- copied:['Nome e SHA-256 corretti. Il file corrisponde ad ARM 3.09 TEST.','Correct name and SHA-256. File matches ARM 3.09 TEST.'],
+ copied:['Nome e SHA-256 corretti. Il file corrisponde ad ARM 3.10 TEST.','Correct name and SHA-256. File matches ARM 3.10 TEST.'],
  rename:['Contenuto corretto. Rinomina il file XDJ700M.UPD e verifica di nuovo.','Contents match. Rename the file to XDJ700M.UPD and check again.'],
- old308:['Hai selezionato MAIN 3.08 TEST. Sostituiscila con la 3.09 e ripeti la verifica.','This is MAIN 3.08 TEST. Replace it with 3.09 and check again.'],
- old307:['Hai selezionato MAIN 3.07 TEST. Sostituiscila con la 3.09 e ripeti la verifica.','This is MAIN 3.07 TEST. Replace it with 3.09 and check again.'],
- old306:['Hai selezionato MAIN 3.06 TEST. Sostituiscila con la 3.09 e ripeti la verifica.','This is MAIN 3.06 TEST. Replace it with 3.09 and check again.'],
- mismatch:['Il file non corrisponde ad ARM 3.09 TEST. Non installarlo.','File does not match ARM 3.09 TEST. Do not install it.'],
+ old309:['Hai selezionato MAIN 3.09 TEST. Sostituiscila con la 3.10 e ripeti la verifica.','This is MAIN 3.09 TEST. Replace it with 3.10 and check again.'],
+ old308:['Hai selezionato MAIN 3.08 TEST. Sostituiscila con la 3.10 e ripeti la verifica.','This is MAIN 3.08 TEST. Replace it with 3.10 and check again.'],
+ old307:['Hai selezionato MAIN 3.07 TEST. Sostituiscila con la 3.10 e ripeti la verifica.','This is MAIN 3.07 TEST. Replace it with 3.10 and check again.'],
+ old306:['Hai selezionato MAIN 3.06 TEST. Sostituiscila con la 3.10 e ripeti la verifica.','This is MAIN 3.06 TEST. Replace it with 3.10 and check again.'],
+ mismatch:['Il file non corrisponde ad ARM 3.10 TEST. Non installarlo.','File does not match ARM 3.10 TEST. Do not install it.'],
  unreadable:['Lettura non riuscita. Controlla la chiavetta.','Could not read the file. Check the drive.']
 })
 function showUSB(){
@@ -59,11 +60,11 @@ usbFile.onchange=async()=>{
  $('#usbcheck').disabled=true;usbKey='checking';showUSB()
  try{
   if(!window.crypto?.subtle)usbKey='support'
-  else if(file.size!==18605112 && file.size!==18604956 && file.size!==18604488)usbKey='mismatch'
+  else if(file.size!==18606282 && file.size!==18605112 && file.size!==18604956 && file.size!==18604488)usbKey='mismatch'
   else{
    const bytes=new Uint8Array(await crypto.subtle.digest('SHA-256',await file.arrayBuffer()))
    const digest=Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('')
-   usbKey=digest==='5f97ea6e12dcbfe851f36786847bdb2f313f72e5be4aa6117ab7b5466881c759'?'old308':digest==='0efb278a8c8c9ce778e9ddef08e834d101911e663dea724e825e2d54e1577591'?'old307':digest==='ab458431c86b0cd901bdcc4c1ff38f2990bf10d1f342614c444818a468eee87e'?'old306':digest!==$('.footline code').textContent?'mismatch':file.name==='XDJ700M.UPD'?'copied':'rename'
+   usbKey=digest==='41def26d45840db3d3c9eead90e26a9736b55d127cbd91db3ccb752d3bc206d0'?'old309':digest==='5f97ea6e12dcbfe851f36786847bdb2f313f72e5be4aa6117ab7b5466881c759'?'old308':digest==='0efb278a8c8c9ce778e9ddef08e834d101911e663dea724e825e2d54e1577591'?'old307':digest==='ab458431c86b0cd901bdcc4c1ff38f2990bf10d1f342614c444818a468eee87e'?'old306':digest!==$('.footline code').textContent?'mismatch':file.name==='XDJ700M.UPD'?'copied':'rename'
   }
  }catch{usbKey='unreadable'}
  finally{$('#usbcheck').disabled=false;showUSB()}

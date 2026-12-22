@@ -1,11 +1,11 @@
-/* ARM 3.09 TEST • GPL-3.0 • Runs in a private Web Worker. No network or storage. */
+/* ARM 3.10 TEST • GPL-3.0 • Runs in a private Web Worker. No network or storage. */
 'use strict';
 const spec=[
  ['XDJ700.UPD',17371335,'73edec9802da51672257c2599efc04209dc92478fcbaa1a0425b3b122e33f99c',18601864,'1875381b56d065a2b0a97a63b64ead5ce71397c521b7a62713c5bb4a0e055939'],
  ['XDJ1KMK2.UPD',25396389,'6fd2a5002b297b86fb8a5931d3debf1b607ff6abaf9d49cd737d3a530002dbcd',29275684,'46aaaed98179157c523cd2797ecd3223862387a8baec21c9d4dffba87a1237df']
 ]
-const expected='41def26d45840db3d3c9eead90e26a9736b55d127cbd91db3ccb752d3bc206d0'
-const appHash='8435757536110bf90f16e0d4ce1643e45adfb21f0e90d4ecd86cffde7cd5cdb9'
+const expected='34bde5aab82b36a1d3546d08cbf994558d8acedda92db195c33cd5fe3acfefb0'
+const appHash='1cc7e13875dbc1f5599e9abcb46caabbb2ae6cc2e907e7df12d666778f625a28'
 const decoder=new TextDecoder(),encoder=new TextEncoder()
 function check(cond,key='internal'){if(!cond)throw Error(key)}
 const hash=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),v=>v.toString(16).padStart(2,'0')).join('')
@@ -153,18 +153,18 @@ function compress(src){
   else{const x=positions[i];out[p++]=x;out[p++]=((x>>4)&240)|(k-3)}
   i+=k;bit=(bit+1)&7
  }
- check(p===7502186&&p===out.length)
+ check(p===7502658&&p===out.length)
  return out
 }
 function build(base,stream){
- const out=new Uint8Array(18605112),v=view(out)
- const patch=new Uint8Array(0x7679c0-0x40000).fill(255)
+ const out=new Uint8Array(18606282),v=view(out)
+ const patch=new Uint8Array(0x767ba0-0x40000).fill(255)
  view(patch).setUint32(0,stream.length,true);patch.set(stream,4)
  let sum=0
  for(let i=0;i<4+stream.length;i++)sum+=patch[i]
  view(patch).setUint16(4+stream.length,sum,true)
  let pos=318306
- out.set(base.subarray(17,17+pos));out.set(encoder.encode('3.09'),19)
+ out.set(base.subarray(17,17+pos));out.set(encoder.encode('3.10'),19)
  const hex=encoder.encode('0123456789ABCDEF')
  function pair(v){out[pos++]=hex[(v>>4)&15];out[pos++]=hex[v&15]}
  for(let i=0;i<patch.length;i+=32){
@@ -182,7 +182,7 @@ function build(base,stream){
  }
  let crc=0
  for(let i=0;i<pos;i++)crc=((crc<<8)^tbl[(crc>>8)^out[i]])&65535
- check(crc===2291&&pos===out.length-2)
+ check(crc===19756&&pos===out.length-2)
  v.setUint16(pos,crc,true)
  return out
 }
@@ -207,7 +207,7 @@ self.onmessage=async e=>{
   progress(25,'compress')
   const compressed=compress(app)
   progress(84,'package')
-  check(await hash(compressed)==="3af0eb54a2319ee46cfc62325f3883c520880998291c86f425c6ec3f4c622d23")
+  check(await hash(compressed)==="895485209ef4fa1e4a1c1fc24e485ae3a36bd2516a2c2352b715cd19976bbcee")
   const output=build(files[0],compressed)
   progress(95,'verify');check(await hash(output)===expected)
   postMessage({ready:output.buffer},[output.buffer])
