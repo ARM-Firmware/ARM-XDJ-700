@@ -1,4 +1,4 @@
-# Verifica della 3.10 TEST
+# Verifica della 3.12 TEST
 
 [Rapporto completo](REPORT_TEST.md) · [Procedura a due lettori](COLLAUDO.md)
 

@@ -1,22 +1,28 @@
-# ARM · XDJ-700 MAIN 3.10 TEST
+# ARM · XDJ-700 MAIN 3.12 TEST
 
 [Apri il generatore](https://arm-firmware.github.io/ARM-XDJ-700/) · [English release notes](docs/RELEASE.md)
 
-La 3.10 conserva i dati di analisi DAT, EXT e 2EX dello stesso brano quando aggiorna la cache. Se manca memoria, interrompe la richiesta interessata e annulla gli inserimenti incompleti. I controlli riguardano anche i menu USB e LINK. Grafica, audio e driver restano invariati.
+Il ciclo di conversione della griglia scende da 17 a 12 istruzioni per beat. Su otto caricamenti simulati abbiamo misurato il 25,57% di istruzioni in meno rispetto alla 3.11. Restano le protezioni per le griglie lunghe e la nuova gestione di Beat Jump.
 
 ![Anteprima web del progetto ARM](docs/preview.png)
 
 **Versione sperimentale indipendente.** La conferma con due chiavette e due lettori collegati via LINK richiede una prova reale. Un aggiornamento non ufficiale può rendere inutilizzabile il dispositivo. Consulta il [rapporto software](docs/REPORT_TEST.md) e il [collaudo](docs/COLLAUDO.md). Progetto senza affiliazione con Pioneer DJ o AlphaTheta.
 
+## Cosa cambia dalla 3.10
+
+- **Griglie** — Con memoria disponibile la conversione conserva fino a 65.535 beat. Se la memoria scarseggia, il lettore protegge la griglia del brano attivo. Un’area di riserva libera accoglie al massimo 4.095 beat. Quando lo spazio non basta, la nuova griglia può essere assente.
+- **Beat Jump** — Fino a 12 comandi in attesa, al massimo 8 per ciclo. Un comando in coda da più di 125 ms viene scartato. Se la coda è piena, un altro comando può essere rifiutato.
+- **Costo della conversione** — Nelle stesse otto prove simulate sono state eseguite 51.022 istruzioni SH-4, contro 68.554 nella 3.11 e 68.264 nella 3.10. Tutti i 74 casi misurati migliorano rispetto alla 3.11. Per griglie sintetiche di 1–9 beat alcuni casi restano più costosi rispetto alla 3.10. Tempi reali e FPS richiedono misure sul lettore.
+
 ## Funzioni
 
 - Otto Hot Cue colorati su due banchi, Gate Cue, Beat Jump e sei Beat Loop.
-- Playlist rekordbox a sette righe con copertine, titolo, artista, BPM e tonalità colorata. Per la vista estesa via LINK usare la 3.10 sui due lettori.
+- Playlist rekordbox a sette righe con copertine, titolo, artista, BPM e tonalità colorata. Per la vista estesa via LINK usare la 3.12 sui due lettori.
 - Precision Pitch, BPM a due decimali, waveform Blue, RGB e 3-Band, Phase Meter Type 1 e Type 2, Vinyl Brake, Shortcut e Track Filter.
 
-[Novità della 3.10](docs/CHANGELOG.md) · [Note in inglese](docs/RELEASE.md) · [Generatore](index.html)
+[Novità della 3.12](docs/CHANGELOG.md) · [Note in inglese](docs/RELEASE.md) · [Generatore](index.html)
 
-[Anteprima del browser](docs/playlist.png) · [Risultati delle prove sulla 3.10](docs/REPORT_TEST.md)
+[Anteprima del browser](docs/playlist.png) · [Risultati delle prove sulla 3.12](docs/REPORT_TEST.md)
 
 ## Uso locale
 
@@ -25,14 +31,14 @@ Aprire index.html in un browser desktop recente. Servono due originali ottenuti 
 - [XDJ-700 1.15](https://www.pioneerdj.com/en/news/2024/xdj-700-firmware-update-ver-115/) · XDJ700.UPD
 - [XDJ-1000MK2 1.45](https://www.pioneerdj.com/en/news/2024/xdj-models-and-squid-firmware/) · XDJ1KMK2.UPD
 
-Selezionare i due ZIP o UPD, leggere le avvertenze e generare il file. Il browser controlla gli hash degli originali e del risultato. Con «Verifica copia USB» scegliere XDJ700M.UPD direttamente sulla chiavetta. La pagina riconosce anche le versioni precedenti 3.06, 3.07, 3.08 e 3.09 TEST. I file restano sul computer. Il sito non installa nulla sul lettore e non comunica con dispositivi esterni.
+Selezionare i due ZIP o UPD, leggere le avvertenze e generare il file. Il browser controlla gli hash degli originali e del risultato. Con «Verifica copia USB» scegliere XDJ700M.UPD direttamente sulla chiavetta. La pagina riconosce anche le versioni precedenti 3.06, 3.07, 3.08, 3.09, 3.10 e 3.11 TEST. I file restano sul computer. Il sito non installa nulla sul lettore e non comunica con dispositivi esterni.
 
 | Destinazione | Contenuto |
 |---|---|
-| XDJ-700 | MAIN 3.10 TEST |
+| XDJ-700 | MAIN 3.12 TEST |
 | Nome esatto | XDJ700M.UPD |
-| Dimensione | 18 606 282 byte |
-| SHA-256 | `34bde5aab82b36a1d3546d08cbf994558d8acedda92db195c33cd5fe3acfefb0` |
+| Dimensione | 18 607 530 byte |
+| SHA-256 | `abdd4677dec3c2c5dd33c3207544d331fb64e30ca66ec3ffde915810e43ac0f6` |
 
 ## Sviluppo
 

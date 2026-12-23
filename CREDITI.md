@@ -21,3 +21,7 @@ ARM XDJ-700 è un progetto indipendente. Nessuna affiliazione con Pioneer DJ o A
 - [700EVO XDJ-700-EVO 1.0.2](https://github.com/700EVO/XDJ-700-EVO/tree/27ec8b696c02b479e4b9c54219cf6f7e0ada25eb/Firmware%20Mods/XDJ-700) per anlz_src e tg_guard di build_link.py, adattati in anlz.S e reserve.S. Il secondo ramo di reserve.S e il recupero di entry.S sono specifici di questa integrazione. Per la suite di controllo dei tag e le modifiche apportate vedere [project/phase310/tagtests/README.md](project/phase310/tagtests/README.md).
 
 I componenti derivati conservano la [licenza GPL-3.0](LICENSE).
+
+## Novità della 3.11 e della 3.12
+
+[grid311.S](project/phase311/grid311.S) estende il registro delle griglie di 700EVO integrato nella linea ARM 3.00. [jump311.S](project/phase311/jump311.S) gestisce la coda Beat Jump. [grid312.S](project/phase312/grid312.S) ottimizza la conversione delle voci della griglia. Per i moduli derivati vale la [licenza GPL-3.0](LICENSE).

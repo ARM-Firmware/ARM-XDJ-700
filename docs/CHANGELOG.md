@@ -1,13 +1,17 @@
-# ARM XDJ-700 · MAIN 3.10 TEST
+# ARM XDJ-700 · Modifiche dalla 3.11 alla 3.12
 
-## Due sorgenti USB e PRO DJ LINK
+## Conversione delle griglie
 
-- Quando lo stesso brano richiede dati DAT, EXT e 2EX in successione, la cache conserva le liste di dati già valide per quel record. Il recupero richiede l’identità della traccia e dello slot. La capacità resta di quattro record.
-- Se manca memoria per un tag waveform o per una richiesta di pagina, il controllo torna al percorso di errore del firmware prima di usare il buffer.
-- Un inserimento fallito nella cache ripristina il numero delle voci valide, pulisce lo slot vuoto e rilascia le risorse temporanee del caricamento rimasto incompleto. Una voce già espulsa viene ricaricata solo su richiesta.
+La 3.12 scrive i quattro campi originali e il quinto campo azzerato usando distanze fisse dall'inizio della voce. Avanza di 20 byte una sola volta per beat. Il ciclo SH-4 passa da 17 a 12 istruzioni per beat con un'istruzione aggiuntiva in uscita. La conversione mantiene il terminatore della griglia.
 
-## Continuità con la 3.09
+Su 74 caricamenti simulati il lavoro diminuisce sempre rispetto alla 3.11. Nella stessa sequenza di otto analisi che aveva evidenziato il sovraccosto dello 0,42% rispetto alla 3.10, la 3.12 usa 51.022 istruzioni contro 68.554 della 3.11 e 68.264 della 3.10. La riduzione riguarda il lavoro di conversione. Non è stato misurato un incremento degli FPS o della velocità complessiva del lettore.
 
-Rimangono invariati il disegno delle waveform, il periodo di aggiornamento della GUI, i Phase Meter 1 e 2, i comandi Performance, la regolazione del pitch e il protocollo LINK. Nessun nuovo processo in background e nessuna modifica al driver USB, al motore audio o al componente PANL.
+## Perimetro
 
-La regressione della cache è riproducibile in simulazione. La conferma che sia anche la causa del blocco con due chiavette richiede la prova sui due lettori. Vedere [rapporto](REPORT_TEST.md) e [collaudo](COLLAUDO.md).
+31 byte diversi rispetto alla 3.11. Trenta riguardano il ciclo di copia e uno la cifra della versione. Restano invariati gestione della memoria, rilascio delle griglie, griglie lunghe, controlli Beat Jump, 8 Hot Cue, Gate, Precision Pitch, BPM Decimals, Phase Meter, waveform, browser, menu, PRO DJ LINK e DSP. La Stacked rimane assente. Nessuna modifica al recovery.
+
+## Correzioni ereditate dalla 3.11
+
+- Se c'è memoria disponibile la griglia mantiene anche i beat dopo il 4.096° fino alla soglia prudenziale di 65.535. Superata la soglia la nuova griglia viene rifiutata. In emergenza le riserve ospitano fino a 4.095 beat per area. Se mancano spazi liberi la nuova griglia può essere assente.
+- La 3.11 ha corretto il riutilizzo degli spazi attivi e il ritiro di un blocco di origine che ricompare durante il rilascio della vecchia griglia. Restano i controlli sulle correzioni interne della griglia a indirizzo invariato.
+- La coda Beat Jump trattiene 12 comandi. Il servizio grafico ne esegue al massimo 8 per passaggio. A coda piena un altro comando può essere rifiutato. Un comando in coda da più di 125 ms viene scartato per evitare un salto tardivo.

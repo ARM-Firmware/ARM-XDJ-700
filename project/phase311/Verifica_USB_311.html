@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>ARM · Verifica USB 3.11</title>
+<style>
+*{box-sizing:border-box}body{background:#101113;color:#fafafa;font:17px/1.5 system-ui;margin:0}main{max-width:680px;margin:9vh auto;padding:24px}strong{color:#ff8047;letter-spacing:.1em;font-size:14px}h1{font-size:clamp(34px,6vw,48px);letter-spacing:-.05em;line-height:1.13}
+p,small{color:#c3c6cc}input{display:block;width:100%;margin:12px 0;font:inherit}input::file-selector-button{background:#ff7436;color:#111;font:inherit;font-weight:650;border:0;border-radius:8px;cursor:pointer;padding:14px 20px;margin-right:12px}output{display:block;padding:18px;border:1px solid #52565d;border-radius:10px;margin:24px 0;font-weight:600;overflow-wrap:anywhere}code{display:block;font:14px/1.7 monospace;overflow-wrap:anywhere;margin:10px 0}.ok{color:#73efae}.bad{color:#ffad85}
+</style></head>
+<body><main>
+<strong>ARM &nbsp; / &nbsp; XDJ-700</strong>
+<h1>Verifica la 3.11 TEST</h1>
+<p>Seleziona <b>XDJ700M.UPD</b> dalla chiavetta. La verifica legge il file in locale, senza installare nulla né inviare dati.</p>
+<label for="file">File da controllare</label>
+<input type="file" id="file" accept=".upd,.UPD">
+<output id="result" role="status">In attesa del file</output>
+<small>SHA-256 atteso per MAIN 3.11 TEST</small><code id="expected">e7e4aa3ce05843440bcd941dccc836e19a6095b07fa785c240e98e2a49cea931</code>
+<p>Il confronto conferma solo identità e nome del file. La 3.11 è una versione sperimentale. Dopo il riavvio controlla nelle Utility la scritta <b>MAIN 3.11 TEST</b>.</p>
+</main>
+<script>
+const input=document.querySelector('#file'),result=document.querySelector('#result')
+const known={'34bde5aab82b36a1d3546d08cbf994558d8acedda92db195c33cd5fe3acfefb0':'3.10','41def26d45840db3d3c9eead90e26a9736b55d127cbd91db3ccb752d3bc206d0':'3.09','5f97ea6e12dcbfe851f36786847bdb2f313f72e5be4aa6117ab7b5466881c759':'3.08','0efb278a8c8c9ce778e9ddef08e834d101911e663dea724e825e2d54e1577591':'3.07','ab458431c86b0cd901bdcc4c1ff38f2990bf10d1f342614c444818a468eee87e':'3.06'}
+input.onchange=async()=>{
+ const f=input.files[0];input.value='';if(!f)return
+ input.disabled=true;result.className='';result.textContent='Verifica in corso…'
+ try{
+  result.className='bad'
+  if(![18607452,18606282,18605112,18604956,18604488].includes(f.size)){result.textContent='Dimensione errata. Non usare questo file per la 3.11.';return}
+  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await f.arrayBuffer())),b=>b.toString(16).padStart(2,'0')).join('')
+  if(known[hash])result.textContent='Hai selezionato MAIN '+known[hash]+' TEST. Sostituiscila con la 3.11 e ricontrolla.'
+  else if(hash!==document.querySelector('#expected').textContent)result.textContent='Il file non corrisponde alla 3.11 TEST. Non installarlo.'
+  else if(f.name!=='XDJ700M.UPD')result.textContent='Il contenuto è la 3.11 TEST. Correggi il nome in XDJ700M.UPD e verifica di nuovo.'
+  else{result.className='ok';result.textContent='MAIN 3.11 TEST · Nome e SHA-256 corretti.'}
+ }catch{result.className='bad';result.textContent='Verifica non riuscita. Riprova in un browser aggiornato.'}
+ finally{input.disabled=false}
+}
+</script></body></html>
